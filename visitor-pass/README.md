@@ -81,7 +81,7 @@ cp .env.example .env    # set IDEN_ISSUER, VISITOR_PASS_URL, VISITOR_PASS_CLIENT
 docker compose up --build -d
 ```
 
-Next.js serves visitor pass on port **5200**, over plain HTTP. Put it behind your HTTPS reverse
+Next.js serves visitor pass on port **5300**, over plain HTTP. Put it behind your HTTPS reverse
 proxy, then open `VISITOR_PASS_URL` on the booth screen.
 
 ### Locally, without Docker

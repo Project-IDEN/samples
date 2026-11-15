@@ -12,10 +12,10 @@ WORKDIR /app
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     HOSTNAME=0.0.0.0 \
-    PORT=5200
+    PORT=5300
 COPY --from=build /app/.next/standalone ./
 COPY --from=build /app/.next/static ./.next/static
 USER node
-EXPOSE 5200
+EXPOSE 5300
 # One instance: sessions and visitor passes live in this process's memory.
 CMD ["node", "server.js"]

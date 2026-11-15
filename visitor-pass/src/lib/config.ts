@@ -5,7 +5,7 @@ export const CLIENT_ID = process.env.VISITOR_PASS_CLIENT_ID || "visitor-pass";
 // Confidential only: this client can be granted admin scopes, so its code
 // exchange must prove more than PKCE alone.
 export const CLIENT_SECRET = process.env.VISITOR_PASS_CLIENT_SECRET || "";
-export const APP_URL = trimSlash(process.env.VISITOR_PASS_URL || "http://localhost:5200");
+export const APP_URL = trimSlash(process.env.VISITOR_PASS_URL || "http://localhost:5300");
 // Where a visitor lands once signed in. The console starts its own sign-in,
 // which finds the IDEN session the visitor just made and asks for nothing.
 export const CONSOLE_URL = process.env.IDEN_CONSOLE_URL || `${ISSUER}/console/`;

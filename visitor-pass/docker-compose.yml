@@ -1,4 +1,4 @@
-# IDEN visitor pass: the Next.js server, on plain HTTP :5200. Put it behind
+# IDEN visitor pass: the Next.js server, on plain HTTP :5300. Put it behind
 # HTTPS for anything but a laptop demo — visitors' phones open it.
 #
 #   cp .env.example .env    # then fill it in
@@ -18,7 +18,7 @@ services:
       VISITOR_TIMEZONE: ${VISITOR_TIMEZONE:-UTC}
       IDEN_CONSOLE_URL: ${IDEN_CONSOLE_URL:-}
     ports:
-      - "5200:5200"
+      - "5300:5300"
     read_only: true
     tmpfs:
       - /tmp
@@ -27,7 +27,7 @@ services:
     security_opt:
       - no-new-privileges:true
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5200/health').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5300/health').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
       interval: 30s
       timeout: 3s
       retries: 3
