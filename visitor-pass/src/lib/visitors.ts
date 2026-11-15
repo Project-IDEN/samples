@@ -42,12 +42,13 @@ function pick(alphabet: string | readonly string[], n: number) {
 }
 
 /**
- * Four words and two digits: maple-otter-river-42. Easy to read off a screen
- * and type on a phone; about 38 bits, for an account that lives one day behind
- * IDEN's sign-in rate limits.
+ * Two words and two digits: maple-otter-42. Easy to remember between the screen
+ * and the phone; about 22 bits. Enough for an account that lives one day behind
+ * IDEN's limit of 8 wrong passwords per account every 15 minutes: at most 768
+ * guesses, about a 1-in-7,700 chance.
  */
 export function readablePassword() {
-  const words = Array.from({ length: 4 }, () => WORDS[randomInt(WORDS.length)]);
+  const words = Array.from({ length: 2 }, () => WORDS[randomInt(WORDS.length)]);
   return `${words.join("-")}-${randomInt(10, 100)}`;
 }
 

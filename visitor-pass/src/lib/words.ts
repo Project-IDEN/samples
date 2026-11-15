@@ -1,4 +1,5 @@
 // 256 short, common, unambiguous words for readable passwords: 8 bits each.
+// At least four letters, so two words and two digits meet IDEN's 12-character minimum.
 // Nothing that reads two ways aloud, nothing unkind.
 export const WORDS = [
   "acorn", "amber", "anchor", "apple", "apron", "arrow", "aspen", "atlas",
@@ -12,8 +13,8 @@ export const WORDS = [
   "cricket", "crown", "crystal", "cumin", "daisy", "delta", "denim", "desert",
   "diamond", "dingo", "dolphin", "domino", "dragon", "drum", "dune", "eagle",
   "echo", "elbow", "elder", "ember", "emerald", "engine", "falcon", "fable",
-  "fern", "ferry", "fiddle", "field", "fig", "flame", "flute", "forest",
-  "fossil", "fox", "frost", "galaxy", "garden", "garlic", "gecko", "ginger",
+  "fern", "ferry", "fiddle", "field", "finch", "flame", "flute", "forest",
+  "fossil", "frog", "frost", "galaxy", "garden", "garlic", "gecko", "ginger",
   "glacier", "globe", "goose", "granite", "grape", "gravel", "guitar", "hammer",
   "harbor", "harp", "hazel", "hedge", "heron", "hickory", "honey", "horizon",
   "iceberg", "igloo", "indigo", "iris", "island", "ivory", "jacket", "jade",
@@ -22,8 +23,8 @@ export const WORDS = [
   "linen", "lion", "lizard", "llama", "lobster", "locket", "lotus", "lunar",
   "mango", "maple", "marble", "meadow", "melon", "meteor", "mint", "mitten",
   "monkey", "mosaic", "moss", "muffin", "nectar", "needle", "nickel", "noodle",
-  "nutmeg", "oak", "oasis", "ocean", "olive", "onion", "opal", "orbit",
-  "orchid", "otter", "owl", "oyster", "paddle", "panda", "paper", "parrot",
+  "nutmeg", "nylon", "oasis", "ocean", "olive", "onion", "opal", "orbit",
+  "orchid", "otter", "oven", "oyster", "paddle", "panda", "paper", "parrot",
   "peach", "pebble", "pecan", "pepper", "piano", "pickle", "pigeon", "pillow",
   "pine", "pixel", "planet", "plum", "pocket", "pollen", "pony", "poppy",
   "potato", "prairie", "pretzel", "puffin", "pumpkin", "quail", "quartz", "quill",

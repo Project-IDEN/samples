@@ -4,7 +4,7 @@ Let a visitor try IDEN in under a minute, without anyone typing a 24-character p
 
 1. An **administrator** signs in to visitor pass through IDEN and presses **Create a visitor**.
 2. Visitor pass creates the account **with the administrator's own access token**, then shows a QR
-   code and a short password, such as `maple-otter-river-42`, on the screen.
+   code and a short password, such as `maple-otter-42`, on the screen.
 3. The **visitor** scans the code. Their phone opens IDEN's sign-in page with their email already
    filled in, and they type the password.
 4. They land in the **IDEN console**, signed in as themselves.
@@ -97,6 +97,7 @@ pnpm dev
   the administrator out. The visitor accounts live in IDEN and are unaffected.
 - **Not passwordless.** The visitor still types a password. Signing someone in with no password at
   all would need IDEN to issue a session on their behalf, which only IDEN can do.
-- **About 38 bits per password**: four words from 256, plus two digits. That is enough for an
-  account that lives one day behind IDEN's sign-in rate limits. Do not reuse the generator for
+- **About 22 bits per password**: two words from 256, plus two digits. IDEN refuses an account
+  after 8 wrong passwords in 15 minutes, so a day of guessing is at most 768 tries, about a
+  1-in-7,700 chance against an account that lives one day. Do not reuse the generator for
   accounts that last.
