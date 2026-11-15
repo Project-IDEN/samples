@@ -17,9 +17,11 @@ Its main job is to test **step-up and biometric sign-in** with `acr_values`:
 After each sign-in the playground compares the level it **requested** with the `acr` it
 **received**, and lists the methods used (`pwd`, `otp`, `face`, `mfa`).
 
-Only OpenID Connect scopes can be requested: `openid` (always sent), `profile`, `email`,
-`offline_access`. IDEN's own API permissions (`admin:*`, `entity:*`, …) are filtered out by the
-playground, and also by IDEN, because the client is registered with no grantable scopes.
+The scope checkboxes cover OpenID Connect's own scopes: `openid` (always sent), `profile`, `email`,
+`offline_access`. Anything else goes in **extra scopes**, for example the scope a custom profile claim
+is released under, such as `entity:profile:read`. IDEN grants an extra scope only if the client lists it as
+grantable *and* the person holds it, and silently drops the rest. Compare the request with **scope
+granted** after signing in.
 
 ## Run it
 

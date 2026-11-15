@@ -127,8 +127,25 @@ export default async function Page() {
               </label>
             ))}
           </div>
+          <div className="fields">
+            <label>
+              <span>
+                extra scopes <small>space-separated</small>
+              </span>
+              <input
+                type="text"
+                name="extra_scopes"
+                autoComplete="off"
+                spellCheck={false}
+                placeholder="e.g. entity:profile:read"
+                defaultValue={form.extra_scopes ?? ""}
+              />
+            </label>
+          </div>
           <p className="muted small">
-            OpenID Connect scopes only. <code>openid</code> is always sent.
+            <code>openid</code> is always sent. Extra scopes reach the token only if the client lists them as
+            grantable and the person holds them; compare with <em>scope granted</em> after signing in. A custom
+            profile claim needs the scope it is released under.
           </p>
 
           <details className="advanced" open={Boolean(form.prompt || form.max_age || form.login_hint)}>

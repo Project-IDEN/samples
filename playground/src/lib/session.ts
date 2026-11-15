@@ -52,6 +52,7 @@ export type Userinfo = {
 
 export type FormState = {
   scope?: string[];
+  extra_scopes?: string;
   acr_values?: string;
   prompt?: string;
   max_age?: string;

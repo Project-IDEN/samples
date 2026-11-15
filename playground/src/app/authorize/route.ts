@@ -4,15 +4,38 @@ import { ACR_LEVELS, CLIENT_ID, MAX_PENDING, OIDC_SCOPES, PENDING_TTL, PROMPTS, 
 import { metadata } from "@/lib/iden";
 import { action, backHome, errorMessage, field, now, randomToken } from "@/lib/session";
 
+// RFC 6749 Section 3.3 allows more, but every IDEN scope fits this, and
+// nothing else needs to.
+const SCOPE_TOKEN = /^[a-z0-9][a-z0-9:._-]{0,127}$/;
+
 export const POST = action(async (session, form) => {
   // Allowlists, not escaping: nothing outside them reaches IDEN.
   const chosen = form.getAll("scope");
   const scopes = Object.keys(OIDC_SCOPES).filter((s) => s === "openid" || chosen.includes(s));
+  // Any other scope, typed by hand: an API permission, or the scope a custom
+  // profile claim is released under. IDEN grants only what the client lists
+  // as grantable and the person holds, and drops the rest silently, which the
+  // "scope granted" line shows.
+  const extras = [...new Set(field(form, "extra_scopes").split(/\s+/).filter(Boolean))].filter(
+    (s) => !scopes.includes(s),
+  );
   const acrValues = field(form, "acr_values");
   const prompt = field(form, "prompt");
   const maxAge = field(form, "max_age");
   const loginHint = field(form, "login_hint");
-  session.form = { scope: scopes, acr_values: acrValues, prompt, max_age: maxAge, login_hint: loginHint };
+  session.form = {
+    scope: scopes,
+    extra_scopes: extras.join(" "),
+    acr_values: acrValues,
+    prompt,
+    max_age: maxAge,
+    login_hint: loginHint,
+  };
+
+  if (extras.length > 20 || extras.some((s) => !SCOPE_TOKEN.test(s))) {
+    return backHome(session, "error", "Extra scopes must be up to 20 space-separated names, like entity:profile:read.");
+  }
+  scopes.push(...extras);
 
   if (acrValues && !(acrValues in ACR_LEVELS)) return backHome(session, "error", "Unknown acr_values.");
   if (!PROMPTS.includes(prompt)) return backHome(session, "error", "Unknown prompt.");
