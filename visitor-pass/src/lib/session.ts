@@ -26,6 +26,8 @@ export type Pending = {
 /** The signed-in administrator. Tokens never leave this process. */
 export type Admin = {
   sub: string;
+  // The IDEN session this sign-in belongs to, which a logout token names.
+  sid?: string;
   name: string;
   accessToken: string;
   accessExpiresAt: number;
@@ -105,6 +107,29 @@ export function addPending(session: Session, state: string, pending: Pending) {
     .slice(-(MAX_PENDING - 1));
   session.pending = Object.fromEntries(recent);
   session.pending[state] = pending;
+}
+
+/**
+ * Back-channel logout: sign out every administrator whose IDEN session just
+ * ended. With `sid`, only that session's sign-ins (and, if `sub` is given too,
+ * only that person's); without it, everything `sub` signed in to. The pass on
+ * screen goes too — a password must not outlive the sign-in that made it.
+ *
+ * Visitors are not here: visitor pass keeps nothing from their sign-in.
+ */
+export function endIdenSession({ sid, sub }: { sid?: string; sub?: string }): number {
+  let ended = 0;
+  for (const session of SESSIONS.values()) {
+    const admin = session.admin;
+    if (!admin) continue;
+    const matches = sid ? admin.sid === sid && (!sub || admin.sub === sub) : admin.sub === sub;
+    if (!matches) continue;
+    session.admin = null;
+    session.pass = null;
+    session.flash = ["ok", "IDEN told visitor pass that your session ended, so you are signed out here too."];
+    ended++;
+  }
+  return ended;
 }
 
 /** A 303 back to the page, optionally with a message to show once. */

@@ -65,6 +65,7 @@ async function signedInAdmin(session: Session, tokens: Record<string, string>, c
   }
   session.admin = {
     sub: String(claims.sub),
+    sid: typeof claims.sid === "string" ? claims.sid : undefined,
     name: String(claims.name ?? claims.preferred_username ?? claims.sub),
     accessToken: tokens.access_token,
     accessExpiresAt: now() + Number(tokens.expires_in ?? 600),

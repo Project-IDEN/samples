@@ -21,6 +21,7 @@ Visitor accounts join one group and are **deactivated after midnight**.
 | **The QR code is not a credential** | It carries only the visitor's email. A photo of the screen gives nothing without the password. |
 | **Passwords are shown once** | The password is held only in this server's memory, cleared on **Done** or after 15 minutes, and never sent to the browser in a cacheable response. |
 | **Fresh sign-in, every time** | Both sign-ins send `prompt=login`. A shared booth or a borrowed phone that still holds someone else's IDEN session cannot skip the password. |
+| **Single sign-out** | When the administrator's IDEN session ends anywhere (signing out of the console, a password change, deactivation), IDEN tells visitor pass by back-channel logout. The booth signs them out and takes any password off the screen. Signing out of visitor pass ends the IDEN session too. |
 | **Nothing kept from the visitor** | Their sign-in only proves the password and leaves an IDEN session in their browser. Visitor pass discards the tokens from it, and the console's own sign-in finds that session. |
 
 ### Why not a QR code straight to the console?
@@ -67,6 +68,7 @@ be reachable from a phone, so in practice an HTTPS address.
 | Grants | `authorization_code`, `refresh_token` |
 | Redirect URI | `VISITOR_PASS_URL/callback` |
 | Post-logout redirect URI | `VISITOR_PASS_URL/` |
+| Back-channel logout URI | `VISITOR_PASS_URL/backchannel-logout`, so the booth hears when the administrator's IDEN session ends elsewhere. IDEN's server must be able to reach it |
 | Skip consent | **On**, so a visitor goes straight from the password to the console |
 | Scopes | `admin:users:read`, `admin:users:write`, `admin:groups:read` |
 
