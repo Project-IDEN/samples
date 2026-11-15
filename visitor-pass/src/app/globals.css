@@ -1,0 +1,178 @@
+/* The playground's neubrutalism: flat fills, black 3px strokes, hard shadows, no radius. */
+
+:root {
+  --bg: #fffdf5;
+  --ink: #000;
+  --card: #fff;
+  --yellow: #ffd23f;
+  --pink: #ff6b6b;
+  --blue: #74b9ff;
+  --green: #88d498;
+  --lavender: #b8a9fa;
+  --muted: #4a4a4a;
+
+  --border: 3px solid var(--ink);
+  --border-thin: 2px solid var(--ink);
+  --shadow-sm: 3px 3px 0 0 var(--ink);
+  --shadow: 5px 5px 0 0 var(--ink);
+
+  --sans: var(--font-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px 16px 48px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 16px/1.5 var(--sans);
+}
+
+h1, h2 { margin: 0; line-height: 1.15; font-weight: 700; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.02em; }
+h2 { font-size: 1.35rem; margin: 0 0 0.6rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+p { margin: 0 0 0.9rem; }
+code, .label, .tag, .password, th { font-family: var(--mono); }
+code { font-size: 0.85em; overflow-wrap: anywhere; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+
+/* --- Header --------------------------------------------------------------- */
+
+.top {
+  max-width: 1100px;
+  margin: 0 auto 24px;
+  padding: 18px 24px;
+  background: var(--yellow);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.logo { width: 1.15em; height: 1.15em; margin-right: 0.3em; vertical-align: -0.2em; }
+.mark {
+  display: inline-block;
+  padding: 0 0.35em;
+  margin-right: 0.15em;
+  background: var(--ink);
+  color: var(--yellow);
+  transform: rotate(-2deg);
+}
+.who { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+/* --- Banners & tags ------------------------------------------------------- */
+
+.banner {
+  max-width: 1100px;
+  margin: 0 auto 20px;
+  padding: 12px 16px;
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.banner.ok { background: var(--green); }
+.banner.error { background: var(--pink); }
+.card .banner { margin: 0 0 12px; }
+
+.tag {
+  display: inline-block;
+  padding: 0 6px;
+  border: var(--border-thin);
+  background: var(--card);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+.tag.ok { background: var(--green); }
+.tag.warn { background: var(--yellow); }
+
+/* --- Layout --------------------------------------------------------------- */
+
+.layout { max-width: 1100px; margin: 0 auto; display: grid; gap: 28px; }
+
+.card {
+  background: var(--card);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  min-width: 0;
+}
+.intro, .create { background: var(--lavender); }
+.intro p:first-of-type { font-size: 1.15rem; max-width: 46em; }
+
+/* --- Buttons -------------------------------------------------------------- */
+
+.btn {
+  font: 700 1rem/1 var(--sans);
+  padding: 12px 18px;
+  background: var(--card);
+  color: var(--ink);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 0 var(--ink); }
+.btn:active { transform: translate(3px, 3px); box-shadow: none; }
+.btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.btn.primary { background: var(--yellow); }
+.btn.danger { background: var(--pink); }
+.btn.big { font-size: 1.25rem; padding: 18px 26px; }
+.btn.small { font-size: 0.85rem; padding: 8px 12px; }
+
+/* --- The pass ------------------------------------------------------------- */
+
+.pass { background: var(--green); }
+.pass-body {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+.qr {
+  background: #fff;
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  padding: 14px;
+  aspect-ratio: 1;
+}
+.qr svg { display: block; width: 100%; height: 100%; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.steps li { background: #fff; border: var(--border-thin); padding: 14px 16px; }
+.label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+.password {
+  display: block;
+  font-size: clamp(1.4rem, 3.4vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.password i { font-style: normal; color: var(--muted); padding: 0 0.05em; }
+.done { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 22px; }
+
+@media (max-width: 760px) {
+  .pass-body { grid-template-columns: minmax(0, 1fr); }
+  .qr { max-width: 340px; width: 100%; margin: 0 auto; }
+}
+
+/* --- Visitors ------------------------------------------------------------- */
+
+.visitors { width: 100%; border-collapse: collapse; margin: 4px 0 14px; }
+.visitors th, .visitors td { text-align: left; padding: 10px 8px; border-bottom: var(--border-thin); vertical-align: top; }
+.visitors th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+.foot { max-width: 1100px; margin: 28px auto 0; color: var(--muted); font-size: 0.85rem; overflow-wrap: anywhere; }

@@ -1,0 +1,34 @@
+# IDEN visitor pass: the Next.js server, on plain HTTP :5200. Put it behind
+# HTTPS for anything but a laptop demo — visitors' phones open it.
+#
+#   cp .env.example .env    # then fill it in
+#   docker compose up --build -d
+
+name: iden-visitor-pass
+
+services:
+  visitor-pass:
+    build: .
+    environment:
+      IDEN_ISSUER: ${IDEN_ISSUER:?set IDEN_ISSUER in .env}
+      VISITOR_PASS_URL: ${VISITOR_PASS_URL:?set VISITOR_PASS_URL in .env}
+      VISITOR_PASS_CLIENT_ID: ${VISITOR_PASS_CLIENT_ID:-visitor-pass}
+      VISITOR_PASS_CLIENT_SECRET: ${VISITOR_PASS_CLIENT_SECRET:?set VISITOR_PASS_CLIENT_SECRET in .env}
+      VISITOR_GROUP: ${VISITOR_GROUP:-Visitors}
+      VISITOR_TIMEZONE: ${VISITOR_TIMEZONE:-UTC}
+      IDEN_CONSOLE_URL: ${IDEN_CONSOLE_URL:-}
+    ports:
+      - "5200:5200"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5200/health').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
